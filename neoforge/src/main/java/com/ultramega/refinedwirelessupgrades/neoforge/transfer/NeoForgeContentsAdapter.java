@@ -23,7 +23,7 @@ import static com.refinedmods.refinedstorage.neoforge.support.resource.VariantUt
 
 public final class NeoForgeContentsAdapter implements ItemContentsStorage.Adapter {
     private final boolean energy = ModList.get().isLoaded("refinedtypes");
-//    private final boolean chemicals = ModList.get().isLoaded("mekanism") && ModList.get().isLoaded("refinedstorage_mekanism_integration");
+    // private final boolean chemicals = ModList.get().isLoaded("mekanism") && ModList.get().isLoaded("refinedstorage_mekanism_integration");
 
     @Override
     public List<ResourceAmount> getContents(final ItemStack stack) {
@@ -40,9 +40,9 @@ public final class NeoForgeContentsAdapter implements ItemContentsStorage.Adapte
         if (this.energy) {
             EnergyContents.addContents(stack, contents);
         }
-//        if (this.chemicals) {
-//            ChemicalContents.addContents(stack, contents);
-//        }
+        // if (this.chemicals) {
+        //     ChemicalContents.addContents(stack, contents);
+        // }
         return contents;
     }
 

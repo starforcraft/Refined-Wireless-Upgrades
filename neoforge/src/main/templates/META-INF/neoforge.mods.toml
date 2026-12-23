@@ -7,7 +7,8 @@ modId="rsinsertexportupgrade"
 version = "${version}"
 displayName="Refined Wireless Upgrades"
 displayURL="https://www.curseforge.com/minecraft/mc-mods/refined-wireless-upgrades"
-logoFile="logo.png"
+bannerFile="logo.png"
+iconFile="logo.png"
 authors="Ultramega"
 description="Adds various upgrade cards which can be installed into any Wireless Grid."
 
@@ -17,7 +18,7 @@ config="rsinsertexportupgrade.mixins.json"
 [[dependencies.rsinsertexportupgrade]]
 modId="refinedstorage"
 type="required"
-versionRange="[3.2.1,4)"
+versionRange="[3.3.0,4)"
 ordering="NONE"
 side="BOTH"
 

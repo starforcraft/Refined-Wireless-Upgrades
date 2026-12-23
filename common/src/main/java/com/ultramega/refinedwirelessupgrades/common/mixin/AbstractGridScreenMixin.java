@@ -93,8 +93,8 @@ public abstract class AbstractGridScreenMixin<T extends AbstractGridContainerMen
             WirelessGridUpgradeLayout.COLUMN_WIDTH, UPGRADE_SLOTS_TEXTURE_HEIGHT);
     }
 
-    @Inject(method = "init", at = @At("TAIL"), remap = false)
-    private void init(final int rows, final CallbackInfo ci) {
+    @Inject(method = "initStretching", at = @At("TAIL"), remap = false)
+    private void initStretching(final int rows, final int topHeight, final CallbackInfo ci) {
         if (!(this.getMenu() instanceof IGridUpgrade)) {
             return;
         }

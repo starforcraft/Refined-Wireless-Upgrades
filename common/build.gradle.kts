@@ -16,7 +16,7 @@ repositories {
     }
 }
 
-val modVersion: String by project
+val modVersion = providers.gradleProperty("modVersion").get()
 
 refinedarchitect {
     version = modVersion
@@ -34,10 +34,10 @@ base {
     archivesName.set("refinedwirelessupgrades-common")
 }
 
-val minecraftVersion: String by project
-val refinedstorageVersion: String by project
-val refinedstorageQuartzArsenalVersion: String by project
-val jeiVersion: String by project
+val minecraftVersion = providers.gradleProperty("minecraftVersion").get()
+val refinedstorageVersion = providers.gradleProperty("refinedstorageVersion").get()
+val refinedstorageQuartzArsenalVersion = providers.gradleProperty("refinedstorageQuartzArsenalVersion").get()
+val jeiVersion = providers.gradleProperty("jeiVersion").get()
 
 dependencies {
     api(libs.apiguardian)

@@ -12,7 +12,6 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
-import org.joml.Vector3f;
 
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createIdentifier;
 import static com.ultramega.refinedwirelessupgrades.common.menu.UpgradeConfiguration.DEFAULT_BLOCK_PICKER_AMOUNT;
@@ -37,8 +36,8 @@ public class BlockPickerAmountScreen extends AbstractAmountScreen<BlockPickerAmo
                 .withInitialAmount(amount)
                 .withIncrementsTop(1, 10, 64)
                 .withIncrementsBottom(-1, -10, -64)
-                .withAmountFieldPosition(new Vector3f(19, 48, 0))
-                .withActionButtonsStartPosition(new Vector3f(107, 18, 0))
+                .withAmountFieldPosition(19, 48)
+                .withVerticalActionButtons(107, 18)
                 .withMinAmount(() -> DEFAULT_BLOCK_PICKER_AMOUNT)
                 .withMaxAmount(MAX_BLOCK_PICKER_AMOUNT)
                 .withResetAmount(DEFAULT_BLOCK_PICKER_AMOUNT)
