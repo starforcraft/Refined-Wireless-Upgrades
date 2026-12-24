@@ -1,17 +1,19 @@
 plugins {
     id("com.refinedmods.refinedarchitect.root")
     id("com.refinedmods.refinedarchitect.base")
-    id("me.modmuss50.mod-publish-plugin") version "2.1.1"
+    id("me.modmuss50.mod-publish-plugin") version "2.2.1"
 }
 
 refinedarchitect {
 
 }
 
+val modVersion: String by project
 val minecraftVersion: String by project
 val currentChangelog: String by project
 
 publishMods {
+    version = modVersion
     changelog = currentChangelog
     type = STABLE
 
@@ -26,6 +28,7 @@ publishMods {
     val mrOptions = modrinthOptions {
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
         projectId = "60kmgb0W"
+        displayName = "Refined Wireless Upgrades $modVersion"
         minecraftVersions.add(minecraftVersion)
     }
 
