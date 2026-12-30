@@ -52,11 +52,9 @@ public abstract class AbstractGridContainerMenuMixin extends AbstractResourceCon
             return;
         }
 
+        // Can already be empty on the client if the grid was dropped while it's being opened.
+        // The slots still have to be added, as the client and the server always need the same number of slots.
         final ItemStack wirelessGrid = this.disabledSlot.get(player);
-        if (wirelessGrid.isEmpty()) {
-            return;
-        }
-
         if (this.wirelessUpgrades$upgradeSlotCount == 0) {
             this.wirelessUpgrades$upgradeSlotCount = WirelessGridUpgradeStorage.getSlotCount(player);
         }
@@ -79,7 +77,7 @@ public abstract class AbstractGridContainerMenuMixin extends AbstractResourceCon
                 return;
             }
             final ItemStack currentGrid = this.disabledSlot.get(player);
-            if (currentGrid.is(wirelessGrid.getItem())) {
+            if (!currentGrid.isEmpty() && currentGrid.is(wirelessGrid.getItem())) {
                 WirelessGridUpgradeStorage.save(container, currentGrid, player);
                 this.disabledSlot.set(player, currentGrid);
             }
