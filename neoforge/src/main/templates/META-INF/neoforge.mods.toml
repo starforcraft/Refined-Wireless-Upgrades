@@ -17,7 +17,7 @@ config="rsinsertexportupgrade.mixins.json"
 [[dependencies.rsinsertexportupgrade]]
 modId="refinedstorage"
 type="required"
-versionRange="[2.0.11,)"
+versionRange="[2.0.15,)"
 ordering="NONE"
 side="BOTH"
 
